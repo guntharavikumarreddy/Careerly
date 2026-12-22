@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: careerly
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8421"
+      - key: HTTPS_ONLY
+        value: "1"
+      - key: DEMO
+        value: "off"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_URL
+        sync: false
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"

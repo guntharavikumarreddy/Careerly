@@ -1,0 +1,23 @@
+backend/data/
+backend/.env
+backend/vendor/
+__pycache__/
+*.py[cod]
+.venv/
+frontend/node_modules/
+*.log
+.ruff_cache/
+.stop-*
+
+# Private state, generated builds and desktop-only voice assets
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+.session-key
+*.pem
+frontend/dist/
+backend/speech/
+backend/voices/

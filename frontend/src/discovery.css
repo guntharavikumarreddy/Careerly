@@ -1,0 +1,322 @@
+.discovery {
+  padding: 21px 23px 23px;
+  margin-bottom: 20px;
+}
+.discovery-title .select {
+  max-width: min(245px, 48%);
+}
+.discovery-title select,
+.result-order select {
+  min-height: 36px;
+  padding-block: 6px;
+  font-size: 0.86rem;
+}
+.country-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 17px 0 20px;
+}
+.country-buttons button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--line);
+  padding: 14px 12px;
+  border-radius: 12px;
+  min-width: 0;
+  text-align: left;
+}
+.country-buttons button:hover,
+.country-buttons button[aria-pressed="true"] {
+  background: #eefbf6;
+  border-color: #74c1ae;
+}
+.country-buttons button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 0.5px var(--teal);
+}
+.country-buttons button[aria-pressed="true"] strong {
+  color: var(--dark);
+}
+.country-buttons strong,
+.country-buttons small {
+  display: block;
+}
+.country-buttons strong {
+  font-size: 0.87rem;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.country-buttons small {
+  margin-top: 4px;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+.country-flag {
+  width: 29px;
+  flex: none;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flag {
+  width: 28px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #172a3e10;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.job-filters {
+  display: grid;
+  grid-template-columns: 1.55fr 1.2fr 1fr 0.85fr 0.91fr;
+  gap: 10px;
+}
+.job-filters > * {
+  min-width: 0;
+}
+.job-filters select,
+.job-filters input[type="search"] {
+  font-size: 0.87rem;
+  min-height: 43px;
+}
+.job-filters select {
+  text-overflow: ellipsis;
+}
+.result-count,
+.result-order {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.result-count {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.result-count .link {
+  font-size: 0.81rem;
+}
+.results .list-meta {
+  padding: 18px 24px;
+}
+.job-source {
+  font-size: 0.82rem;
+  font-weight: 510;
+  color: #52637a;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.job-full .job-text h3 {
+  white-space: normal;
+}
+.job-full .job-body {
+  align-items: flex-start;
+}
+.job-full .subline {
+  flex-wrap: wrap;
+}
+.job-full .subline span {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.job-full .subline span:last-child {
+  flex: 1;
+  min-width: 60px;
+}
+.job-full .job-text .tags {
+  margin-top: 9px;
+}
+.apply-area {
+  font-size: 0.9rem;
+  font-weight: 520;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #f6f8fa;
+  padding: 16px;
+}
+.apply-area.confirmed {
+  background: #f0fbf7;
+  border-color: #bde8d9;
+}
+.apply-area .actions {
+  margin: 4px 0;
+}
+.apply-area p {
+  font-weight: 440;
+}
+.verification-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 670;
+  color: var(--dark);
+  line-height: 1.45;
+}
+.avatar > span > img,
+.photo-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.photo-preview {
+  width: 80px;
+  height: 80px;
+  background: #dff7ed;
+  color: var(--dark);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+.photo-section {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+.photo-controls .actions {
+  gap: 9px 13px;
+  margin-top: 10px;
+}
+.photo-controls .outline {
+  font-size: 0.835rem;
+  min-height: 35px;
+  padding-inline: 11px;
+}
+.photo-controls .link,
+.photo-done {
+  font-size: 0.82rem;
+}
+.photo-done {
+  color: var(--dark);
+}
+@media (max-width: 1120px) {
+  .country-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .country-buttons button {
+    padding: 10px 13px;
+  }
+  .job-filters {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .job-filters > * {
+    grid-column: span 2;
+  }
+  .job-filters > *:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 760px) {
+  .discovery {
+    padding: 16px;
+  }
+  .results .list-meta {
+    align-items: flex-start;
+    padding: 15px 17px;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .result-order {
+    justify-content: space-between;
+    width: 100%;
+    gap: 9px;
+    font-size: 0.779rem;
+  }
+  .result-order select {
+    font-size: 0.78rem;
+  }
+  .job-full .subline {
+    gap: 4px;
+  }
+}
+@media (max-width: 620px) {
+  .country-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .country-buttons button {
+    gap: 8px;
+    padding: 10px 9px;
+  }
+  .country-buttons strong {
+    font-size: 0.78rem;
+  }
+  .country-buttons small {
+    font-size: 0.75rem;
+    margin-top: 3px;
+  }
+  .country-flag,
+  .flag {
+    width: 23px;
+  }
+  .discovery-title {
+    gap: 8px;
+  }
+  .discovery-title h2 {
+    font-size: 1.02rem;
+  }
+  .discovery-title select {
+    font-size: 0.8rem;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  .job-filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .job-filters > *,
+  .job-filters > *:nth-child(-n + 2) {
+    grid-column: span 1;
+  }
+  .job-filters > *:first-child {
+    grid-column: span 2;
+  }
+  .job-filters select,
+  .job-filters input[type="search"] {
+    font-size: 0.81rem;
+    min-height: 41px;
+    padding-block: 9px;
+  }
+  .job-filters select {
+    padding-left: 9px;
+    padding-right: 28px;
+  }
+  .photo-row {
+    gap: 13px;
+  }
+  .photo-preview {
+    width: 64px;
+    height: 64px;
+  }
+  .job-source {
+    font-size: 0.77rem;
+    line-height: 1.55;
+  }
+  .job-full .subline {
+    align-items: flex-start;
+  }
+  .job-full .job-text h3 {
+    display: block;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+  .job-full .subline svg {
+    margin-top: 2px;
+  }
+}

@@ -1,0 +1,13 @@
+**/node_modules
+**/.env
+**/data
+**/vendor
+**/dist
+**/.venv
+**/__pycache__
+.git
+
+backend/speech
+backend/voices
+**/*.db*
+**/.session-key
