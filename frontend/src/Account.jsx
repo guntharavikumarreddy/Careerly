@@ -15,7 +15,7 @@ import {
   initials,
 } from "./shared";
 
-export function Auth({ initial = "login", full = false }) {
+export function Auth({ initial = "login", full = false, demoEnabled = false }) {
   const { load, open, close } = useApp();
   const [signup, set] = useState(initial === "register");
   const { run, pending, error, warn } = useTask();
@@ -80,7 +80,7 @@ export function Auth({ initial = "login", full = false }) {
       >
         {signup ? "Already registered? Sign in" : "New here? Create a free account"}
       </button>
-      {full && (
+      {full && demoEnabled && (
         <button type="button" className="outline" disabled={pending} onClick={(e) => submit(e, true)}>
           Explore demo
         </button>

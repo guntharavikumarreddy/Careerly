@@ -133,6 +133,7 @@ function Nav({ page }) {
 }
 
 function App() {
+  const [demoEnabled, setDemoEnabled] = useState(false);
   const [data, update] = useState(null),
     [busy, setBusy] = useState(true),
     [failure, fail] = useState("");
@@ -172,6 +173,7 @@ function App() {
     fail("");
     try {
       const config = await api("/health");
+      setDemoEnabled(config.demo === true);
       if (!config.session) {
         if (!config.demo || localStorage.getItem("careerly-signed-out")) {
           clear();
@@ -314,7 +316,7 @@ function App() {
           {modal && dialogs[modal.type]}
         </>
       ) : (
-        <Auth full />
+        <Auth full demoEnabled={demoEnabled} />
       )}
       {toast && (
         <div className="toast" role="status">
