@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
+import { InstallCareerly } from "./Account";
 import {
   Bell,
   ChevronDown,
@@ -289,6 +290,7 @@ function App() {
             <Page key={page} />
           </main>
           <footer className="shell">
+            <InstallCareerly />
             <span>
               Careerly ·{" "}
               {data.user.demo

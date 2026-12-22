@@ -15,6 +15,31 @@ import {
   initials,
 } from "./shared";
 
+export function InstallCareerly() {
+  const [hidden, hide] = useState(() => !window.isSecureContext ||
+    window.matchMedia("(display-mode: standalone)").matches || navigator.standalone);
+  const [help, showHelp] = useState(false);
+  React.useEffect(() => {
+    const installed = () => hide(true);
+    window.addEventListener("appinstalled", installed);
+    return () => window.removeEventListener("appinstalled", installed);
+  }, []);
+  if (hidden) return null;
+  async function install() {
+    const prompt = window.careerlyPrompt;
+    if (!prompt) return showHelp(!help);
+    window.careerlyPrompt = null;
+    try {
+      await prompt.prompt();
+      if ((await prompt.userChoice).outcome === "accepted") hide(true);
+    } catch { showHelp(true); }
+  }
+  return <div style={{maxWidth:360}}>
+    <button type="button" className="link" onClick={install}>Install Careerly</button>
+    {help && <p role="status">On Android, open this site in Chrome, tap ⋮ and choose Add to Home screen, then Install. On iPhone, use Safari’s Share menu and Add to Home Screen. On a computer, use the install option in Chrome or Edge.</p>}
+  </div>;
+}
+
 export function Auth({ initial = "login", full = false, demoEnabled = false }) {
   const { load, open, close } = useApp();
   const [signup, set] = useState(initial === "register");
@@ -92,6 +117,7 @@ export function Auth({ initial = "login", full = false, demoEnabled = false }) {
       <Brand />
       <h2>{title}</h2>
       {form}
+      <InstallCareerly />
     </main>
   ) : (
     <Modal title={title}>{form}</Modal>
